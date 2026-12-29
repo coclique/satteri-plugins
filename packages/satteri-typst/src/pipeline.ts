@@ -105,8 +105,9 @@ function generateElement(params: Params, math: string): Hast.Element {
   svgNode.properties.style = 'display: inline-block; user-select: none; -webkit-user-select: none;'
   svgNode.properties.ariaHidden = 'true'
 
+  let baselinePt: number | null = null
   if (params.inline) {
-    const baselinePt = tryGetBaseline(compileResult.result)
+    baselinePt = tryGetBaseline(compileResult.result)
     // v8 ignore if
     if (baselinePt == null) {
       console.warn(
@@ -126,7 +127,14 @@ function generateElement(params: Params, math: string): Hast.Element {
 
   const wrapper = h(
     tagName,
-    { className: ['typst', params.inline ? 'typst-inline' : 'typst-display'] },
+    {
+      className: ['typst', params.inline ? 'typst-inline' : 'typst-display'],
+      style: [
+        `--typst-width: ${widthPt / ptInEm}em`,
+        `--typst-height: ${heightPt / ptInEm}em`,
+        ...(baselinePt == null ? [] : [`--typst-baseline: ${baselinePt / ptInEm}em`]),
+      ].join(';'),
+    },
     sourceNode,
     ...mathNodes,
     svgNode,

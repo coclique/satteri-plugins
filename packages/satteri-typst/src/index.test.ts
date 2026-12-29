@@ -15,7 +15,9 @@ test('will render inline math', async () => {
   expect(await render(source)).toMatchInlineSnapshot(`
     "<p>
       That right triangles satisfy
-      <span class="typst typst-inline"
+      <span
+        class="typst typst-inline"
+        style="--typst-width: 6em; --typst-height: 1.9em; --typst-baseline: 1.301em"
         ><code class="sr-only" aria-hidden>x^2 + y^2 = z^2</code
         ><math class="sr-only" style="user-select: none; -webkit-user-select: none"
           ><semantics
@@ -43,7 +45,10 @@ test('will render display math', async () => {
 
   expect(await render(source)).toMatchInlineSnapshot(`
     "<p>The non-dependently-typed <em>recursor</em> of the natural number type is</p>
-    <div class="typst typst-display">
+    <div
+      class="typst typst-display"
+      style="--typst-width: 18.479999999999997em; --typst-height: 2.53em"
+    >
       <pre
         class="sr-only"
         aria-hidden
@@ -114,7 +119,7 @@ test('will render manually inserted HTML math blocks', async () => {
   `
 
   expect(await render(source)).toMatchInlineSnapshot(`
-    "<div class="typst typst-display">
+    "<div class="typst typst-display" style="--typst-width: 6.819999999999999em; --typst-height: 2.53em">
       <pre class="sr-only" aria-hidden><code>lim_(i -&gt; 0) (sin x) / x = 1</code></pre>
       <math display="block" class="sr-only" style="user-select: none; -webkit-user-select: none"
         ><semantics
@@ -141,7 +146,9 @@ test('will render manually inserted HTML math blocks', async () => {
       ><svg><!-- snip --></svg>
     </div>
     <p>
-      <span class="typst typst-inline"
+      <span
+        class="typst typst-inline"
+        style="--typst-width: 9.5em; --typst-height: 1.9em; --typst-baseline: 1.301em"
         ><code class="sr-only" aria-hidden>lim_(x -&gt; oo) sum_(i = 0)^x 1/x in.not RR</code
         ><math class="sr-only" style="user-select: none; -webkit-user-select: none"
           ><semantics
@@ -226,7 +233,9 @@ test('will not render math-looking HTML that are not the exact required structur
     </p>
     <!-- correct inline math -->
     <p>
-      <span class="typst typst-inline"
+      <span
+        class="typst typst-inline"
+        style="--typst-width: 0.6em; --typst-height: 1.9em; --typst-baseline: 1.301em"
         ><code class="sr-only" aria-hidden>x</code
         ><math class="sr-only" style="user-select: none; -webkit-user-select: none"
           ><semantics><mi>𝑥</mi><annotation encoding="text/vnd.typst">x</annotation></semantics></math
@@ -241,7 +250,9 @@ test('works with mdx', async () => {
   expect(await renderx(source)).toMatchInlineSnapshot(`
     "<p>
       That right triangles satisfy
-      <span class="typst typst-inline"
+      <span
+        class="typst typst-inline"
+        style="--typst-width: 6em; --typst-height: 1.9em; --typst-baseline: 1.301em"
         ><code class="sr-only" aria-hidden>x^2 + y^2 = z^2</code
         ><math class="sr-only" style="user-select: none; webkit-user-select: none"
           ><semantics
