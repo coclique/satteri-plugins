@@ -1,5 +1,12 @@
 # satteri-typst
 
+## 0.3.0
+
+### Minor Changes
+
+- [`2234c51`](https://github.com/coclique/satteri-plugins/commit/2234c51c09121ca7dce7090b490f6a2620b3a87e)  *([@coclique](https://github.com/coclique))*  
+Inject CSS variables `--typst-{width,height,baseline}` for generated SVG dimensions
+
 ## 0.2.0
 
 ### Minor Changes
